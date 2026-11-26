@@ -1,0 +1,117 @@
+{
+  "episodes": 200,
+  "T": 600.0,
+  "dt": 25.0,
+  "K": 3,
+  "aes": [
+    836.0,
+    1068.0,
+    1069.0
+  ],
+  "L_depth_overall": {
+    "median": 40208.0,
+    "p10": 25415.0,
+    "mean": 41549.91
+  },
+  "background_volume_per_episode": {
+    "bid_market_sell_shares": {
+      "mean": 53945.48,
+      "median": 53620.0,
+      "p10": 44144.8,
+      "p90": 65472.4
+    },
+    "bid_market_sell_events": {
+      "mean": 64.17,
+      "median": 64.0,
+      "p10": 52.0,
+      "p90": 77.1
+    },
+    "ask_market_buy_shares": {
+      "mean": 53725.32,
+      "median": 53318.0,
+      "p10": 44308.0,
+      "p90": 62932.0
+    },
+    "ask_market_buy_events": {
+      "mean": 63.94,
+      "median": 63.5,
+      "p10": 52.900000000000006,
+      "p90": 75.0
+    },
+    "n_events": {
+      "mean": 3900.885,
+      "median": 3886.0,
+      "p10": 3786.2,
+      "p90": 4027.7
+    },
+    "redraws": {
+      "mean": 18.33,
+      "median": 18.0,
+      "p10": 11.0,
+      "p90": 25.0
+    }
+  },
+  "best_bid_units": {
+    "decision_times_mean": 9.09625,
+    "decision_times_quantiles": {
+      "0.1": 2.0,
+      "0.25": 4.0,
+      "0.5": 8.0,
+      "0.75": 12.0,
+      "0.9": 18.0
+    },
+    "time_weighted_mean": 9.10531171366433,
+    "best_bid_level_dist": {
+      "1": 0.9439583333333333,
+      "2": 0.05604166666666666
+    },
+    "aes_level1_shares": 836.0
+  },
+  "hypothetical_cost": {
+    "833": {
+      "feasible_frac": 1.0,
+      "cost_mean": 4.652652083330534,
+      "cost_median": 4.164999999993597,
+      "cost_p90": 8.329999999987194,
+      "cost_per_share_mean": 0.005585416666663307,
+      "cost_per_share_ticks_mean": 0.5585416666663308,
+      "cost_bps_mean": 0.5585184151046458,
+      "levels_touched_dist": {
+        "1.0": 1.0
+      }
+    },
+    "2083": {
+      "feasible_frac": 1.0,
+      "cost_mean": 12.584983333329426,
+      "cost_median": 10.415000000008149,
+      "cost_p90": 20.829999999987194,
+      "cost_per_share_mean": 0.006041758681387146,
+      "cost_per_share_ticks_mean": 0.6041758681387146,
+      "cost_bps_mean": 0.6041496455404285,
+      "levels_touched_dist": {
+        "1.0": 0.8777,
+        "2.0": 0.1217,
+        "3.0": 0.0006
+      }
+    },
+    "4167": {
+      "feasible_frac": 1.0,
+      "cost_mean": 28.637718749994153,
+      "cost_median": 20.835000000020955,
+      "cost_p90": 45.785000000032596,
+      "cost_per_share_mean": 0.006872502699782614,
+      "cost_per_share_ticks_mean": 0.6872502699782613,
+      "cost_bps_mean": 0.687220478908048,
+      "levels_touched_dist": {
+        "1.0": 0.7288,
+        "2.0": 0.2671,
+        "3.0": 0.0042
+      }
+    }
+  },
+  "spread_ticks_dist": {
+    "1.0": 0.885,
+    "2.0": 0.11291666666666667,
+    "3.0": 0.0020833333333333333
+  }
+}

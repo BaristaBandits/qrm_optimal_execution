@@ -1,0 +1,2 @@
+theta_reinit,Q,seed,control_failed,intervention_failed,control_fail_interval,intervention_fail_interval,shock_executed,shock_redrawn
+0.0,5000,280851881,False,True,,23,5000.0,False
