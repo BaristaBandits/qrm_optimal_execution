@@ -1,0 +1,45 @@
+# Sell-only QRM execution environment: default configuration.
+# Market parameters reproduce the repository calibration (src/qrm_rl/configs/default.yaml,
+# notebooks/main.ipynb). Regime variants live in regimes.yaml.
+
+seed: 0                      # base seed; reset(seed=...) overrides it
+
+market:
+  calibration_dir: calibration_data          # relative to the repository root
+  intensity_file: intensity_table.npy        # (K, Q+1, 2, 3), Huang et al. (2015) Model I
+  invariant_file: invariant_distribution.npy # used for both sides unless invariant_file_bid/_ask
+  K: 3                       # tracked levels per side (<= 3 with the shipped calibration)
+  tick: 0.01
+  initial_p_ref: 100.005     # reference price; bid1 = 100.00, ask1 = 100.01
+  theta: 0.7                 # P(p_ref moves | mid-price move)
+  theta_reinit: 0.85         # P(full book redraw from invariant distribution | p_ref move)
+  aes: [836, 1068, 1069]     # shares per queue unit at depth 1..K (Huang et al. 2015)
+
+regime:                      # multiplicative rescaling of the calibrated intensities
+  intensity_scale: 1.0       # all event types, both sides: pure time change (same stationary book)
+  limit_scale: 1.0           # lambda_L multiplier  } change the stationary depth; the invariant
+  cancel_scale: 1.0          # lambda_C multiplier  } distribution is recomputed from the scaled
+  market_scale: 1.0          # lambda_M multiplier  } table on the sides listed below
+  scale_sides: [bid, ask]
+
+initial_book:
+  mode: invariant            # invariant: draw from the (regime) invariant distribution
+                             # fixed: use `queues` verbatim
+  queues: null               # [q_bid1..q_bidK, q_ask1..q_askK] in AES units (mode: fixed)
+  depth_scale: 1.0           # multiply the initial queues (rounded, clipped to [0, Q])
+  warmup_time: 0.0           # seconds of background simulation before t = 0
+
+execution:
+  initial_inventory: 20000   # N, in shares
+  time_horizon: 600.0        # T, seconds
+  decision_interval: 25.0    # Delta t, seconds (decisions at 0, dt, ..., T - dt)
+  reserve_units: 1           # bid units never consumed (QRM cannot represent an empty side)
+  partial_unit_rule: consume # consume | whole_units (see qrm_sell.book.sweep_bid)
+  terminal_rule: market_sell # market_sell: sell leftovers into the visible bid book at T
+                             # none: leftovers are reported as unliquidated
+  stop_when_liquidated: true # false: keep simulating (zero-size steps) until T, e.g. for
+                             # counterfactual comparisons after the inventory is gone
+  action_mode: shares        # shares: Box action = shares to sell
+                             # fraction_grid: Discrete action indexing `action_grid`
+  action_grid: [0.0, 0.1, 0.25, 0.5, 1.0]   # fractions of *remaining* inventory
+  reference_quantities: [5000, 20000]       # q_ref values for C_t(q_ref) in liquidity logs

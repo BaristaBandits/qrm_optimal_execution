@@ -1,0 +1,27 @@
+# Named regime overrides, merged on top of default.yaml by
+#   qrm_sell.load_config(regime="<name>").
+# Each knob is independent; combine them with `overrides=` if needed.
+
+repo_default: {}
+
+# ---- stationary depth (changes the invariant distribution, both sides to avoid price drift) ----
+deep:                        # mean bid depth ~ 56k shares (vs ~40k); P(bid1 empty) 0.10 vs 0.18
+  regime: {limit_scale: 1.08}  # (>= 1.1 the Q = 50 queue cap starts to bind)
+shallow:                     # mean bid depth ~ 19k shares; P(bid1 empty) 0.38; more levels swept
+  regime: {limit_scale: 0.8}
+
+# ---- replenishment speed at fixed stationary book (pure time rescaling) ----
+fast_replenish:
+  regime: {intensity_scale: 2.0}
+slow_replenish:
+  regime: {intensity_scale: 0.5}
+
+# ---- instantaneous resilience through price moves ----
+persistent_impact:           # no full redraws: depletion is only repaired by order flow / shifts
+  market: {theta_reinit: 0.0}
+
+# ---- transient initial depth only (dynamics unchanged, book relaxes to stationarity) ----
+deep_start:
+  initial_book: {depth_scale: 1.5}
+shallow_start:
+  initial_book: {depth_scale: 0.5}
